@@ -1,0 +1,120 @@
+             <span className="bg-amber-100 text-amber-700 text-[9px] font-black px-2 py-0.5 rounded-full uppercase">Action Needed</span>
+          </div>
+          <div className="p-0">
+--
+                               <span className="font-bold text-slate-700">{p.name}</span>
+                               <span className="text-[9px] text-slate-400 uppercase font-black">{p.category}</span>
+                            </div>
+                         </td>
+--
+                         <span className="text-[9px] text-emerald-500 font-black uppercase tracking-widest">Received</span>
+                      </div>
+                   </div>
+--
+                              <span className="font-bold text-slate-800">{p.name}</span>
+                              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">CODE: {p.code}</span>
+                           </div>
+                        </td>
+--
+                           </span>
+                        </td>
+                        <td className="px-6 py-4 text-right">
+--
+                              </span>
+                              <span className="text-[10px] text-slate-400 font-bold uppercase">{p.unit}</span>
+                           </div>
+                        </td>
+--
+                              <span className="text-xs font-black text-slate-600">Buy: {formatCurrency(p.purchaseRate)}</span>
+                              <span className="text-[10px] font-bold text-indigo-500">Sell: {formatCurrency(p.saleRate)}</span>
+                           </div>
+                        </td>
+--
+                           </span>
+                        </td>
+                        <td className="px-6 py-4 text-right">
+--
+                              <span className="font-bold text-slate-800">{formatDate(p.date)}</span>
+                              <span className="text-[9px] font-black text-indigo-500 uppercase">#{p.invoiceNo}</span>
+                           </div>
+                        </td>
+--
+                           <span className="text-xs font-bold text-slate-700">{product?.name || 'Unknown'}</span>
+                        </td>
+                        <td className="px-6 py-4">
+                           <span className="text-xs font-medium text-slate-500">{supplier?.name || 'Unknown'}</span>
+                        </td>
+                        <td className="px-6 py-4 text-right font-black text-slate-800">{p.quantity}</td>
+--
+                           </span>
+                        </td>
+                      </tr>
+--
+               <span className="text-xs font-black text-indigo-600 uppercase tracking-widest">Total Payable</span>
+               <span className="text-xl font-black text-indigo-700">
+                  {formatCurrency(calculateTotal(formData.quantity || 0, formData.rate || 0, formData.gstAmount || 0, formData.transportCharge || 0))}
+               </span>
+            </div>
+
+--
+                           </span>
+                        </td>
+                      </tr>
+--
+               <span className="text-xs font-black text-blue-600 uppercase tracking-widest">Grand Total</span>
+               <span className="text-xl font-black text-blue-700">
+                  {formatCurrency(calculateTotal(formData.quantity || 0, formData.rate || 0, formData.gstAmount || 0))}
+               </span>
+            </div>
+
+--
+                              <span className="text-xs font-black text-slate-700 uppercase">{machine?.name || 'Unknown'}</span>
+                              <span className="text-[9px] text-slate-400 font-bold uppercase">{machine?.code}</span>
+                           </div>
+                        </td>
+--
+                              <span className="text-[10px] font-black text-slate-500 uppercase">{u.operatorName || 'N/A'}</span>
+                              <span className="text-[9px] text-slate-400 italic">"{u.purpose || 'No purpose'}"</span>
+                           </div>
+                        </td>
+--
+                           <span className="font-bold text-slate-800">{p.name}</span>
+                           <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{p.category}</span>
+                        </div>
+                     </td>
+--
+                        </span>
+                     </td>
+                     <td className="px-6 py-4 text-right font-bold text-slate-500">{formatCurrency(p.purchaseRate)}</td>
+--
+                           </span>
+                        ) : (
+                           <span className="text-emerald-500 font-bold uppercase text-[9px]">Safe</span>
+                        )}
+                     </td>
+--
+                          <span className="font-bold text-slate-800">{party?.name || 'Unknown'}</span>
+                       </td>
+                       <td className="px-6 py-4 text-slate-500 font-medium">{t.description}</td>
+--
+                          </span>
+                       </td>
+                    </tr>
+--
+         <span className="text-[10px] text-slate-400 font-bold uppercase">Tracks all historical rate shifts</span>
+      </div>
+
+--
+                           <p className="text-xs text-slate-500 font-medium mt-1">Supplier: <span className="text-indigo-600 font-bold">{h.partyName}</span></p>
+                        </div>
+                        <div className="flex items-center gap-6">
+--
+                        <span className="text-xs font-bold text-slate-700">Sale Entry #{s.id}</span>
+                        <span className="text-xs font-black text-indigo-600">{formatCurrency(s.totalAmount)}</span>
+                     </div>
+                  ))}
+--
+                     <span className="text-xs font-bold text-slate-700">Machine Issue {formatDate(u.date)}</span>
+                     <span className="text-xs font-black text-rose-500">{u.quantity} units</span>
+                  </div>
+               ))}
